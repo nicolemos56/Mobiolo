@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: mobiolo_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: mobiolo_user
+      POSTGRES_PASSWORD: mobiolo_password
+      POSTGRES_DB: mobiolo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: ./app/api
+    container_name: mobiolo_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: mobiolo_user
+      DB_PASSWORD: mobiolo_password
+      DB_NAME: mobiolo_db
+    depends_on:
+      - postgres
+
+  web:
+    build: ./app/web
+    container_name: mobiolo_web
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

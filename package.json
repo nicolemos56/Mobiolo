@@ -1,0 +1,11 @@
+{
+  "name": "mobiolo",
+  "private": true,
+  "workspaces": [
+    "app/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev"
+  }
+}
